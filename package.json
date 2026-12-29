@@ -1,0 +1,29 @@
+{
+  "name": "pebblegrid",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "@astrojs/alpinejs": "^1.0.0",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "alpinejs": "^3.17.6",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/alpinejs": "^3.17.0",
+    "cf": "^1.4.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

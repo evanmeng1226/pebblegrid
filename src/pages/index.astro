@@ -1,0 +1,1069 @@
+---
+import Layout from "../components/Layout.astro";
+import { PROJECTS } from "../scripts/data";
+
+const projectTypes = ["Brand Website", "E-Commerce", "Redesign", "Web App UI"];
+const projectsJson = JSON.stringify(PROJECTS);
+---
+
+<Layout>
+  <div
+    x-data={`{
+      drawerOpen: false,
+      activeProject: null,
+      projects: ${projectsJson},
+      openProject(id) {
+        if (!this.projects[id]) return;
+        this.activeProject = this.projects[id];
+        this.drawerOpen = true;
+        document.body.classList.add('drawer-open');
+      },
+      closeDrawer() {
+        this.drawerOpen = false;
+        document.body.classList.remove('drawer-open');
+      },
+      inquireFromDrawer() {
+        const title = this.activeProject?.title || '';
+        this.closeDrawer();
+        const msg = document.getElementById('message');
+        if (msg instanceof HTMLTextAreaElement && !msg.value.trim()) {
+          msg.value = "Hi PebbleGrid, I'd love to discuss a project similar to " + title + '.';
+        }
+        setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 250);
+      }
+    }`}
+    @keydown.escape.window="drawerOpen && closeDrawer()"
+  >
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#F7F5F2]/85 border-b border-stone-border">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+        <a
+          href="#top"
+          class="group flex items-center gap-3 focus:outline-none hover-target"
+          aria-label="PebbleGrid Home"
+        >
+          <svg
+            class="w-9 h-9 shrink-0 translate-y-[3px]"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            shape-rendering="geometricPrecision"
+          >
+            <rect
+              x="2"
+              y="2"
+              width="22"
+              height="10"
+              rx="5"
+              fill="#111110"
+              class="transition-colors duration-300 group-hover:fill-[#1E3A34]"
+            />
+            <circle
+              cx="33"
+              cy="7"
+              r="5"
+              fill="#C85A32"
+              class="transition-transform duration-300 origin-center group-hover:scale-110"
+            />
+            <rect x="2" y="15" width="10" height="10" rx="4.5" fill="#111110" />
+            <rect x="15" y="15" width="23" height="10" rx="5" fill="#1E3A34" />
+            <rect x="2" y="28" width="17" height="10" rx="5" fill="#111110" />
+            <rect
+              x="22"
+              y="28"
+              width="16"
+              height="10"
+              rx="4"
+              fill="#111110"
+              fill-opacity="0.22"
+              class="transition-all duration-300 group-hover:fill-opacity-100"
+            />
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-grotesk font-semibold tracking-tight text-lg text-obsidian">
+              PebbleGrid
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-ink-subtle mt-0.5">
+              Web Studio
+            </span>
+          </div>
+        </a>
+
+        <nav class="flex items-center gap-6 sm:gap-10">
+          <a
+            href="#work"
+            class="nav-link hover-target text-sm font-medium text-ink-muted hover:text-obsidian transition-colors"
+          >
+            Work
+          </a>
+          <a
+            href="#contact"
+            class="nav-link hover-target text-sm font-medium text-ink-muted hover:text-obsidian transition-colors"
+          >
+            Contact
+          </a>
+          <div class="hidden md:flex items-center gap-2 pl-6 border-l border-stone-border">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-moss opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-moss"></span>
+            </span>
+            <span class="text-xs font-grotesk tracking-wide text-ink-muted">
+              Available for Q1 2027
+            </span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main id="top">
+      <!-- HERO -->
+      <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-stone-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div class="hero-fade inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-stone-border bg-stone-surface/60 mb-8 md:hidden">
+              <span class="h-1.5 w-1.5 rounded-full bg-moss"></span>
+              <span class="text-[11px] font-grotesk text-ink-muted">
+                Available for Q1 2027
+              </span>
+            </div>
+
+            <h1 class="font-display font-light text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[1.03] tracking-[-0.03em] text-obsidian">
+              <span class="text-mask">
+                <span class="text-mask-inner delay-1">Websites built</span>
+              </span>
+              <span class="text-mask">
+                <span class="text-mask-inner delay-2 italic text-moss underline-accent">
+                  like architecture.
+                </span>
+              </span>
+            </h1>
+
+            <p class="hero-fade delay-3 mt-7 max-w-xl text-base sm:text-lg text-ink-muted leading-relaxed font-light">
+              We design and engineer sharp, tactile websites for ambitious
+              brands—balancing organic clarity with disciplined grid systems.
+            </p>
+
+            <div class="hero-fade delay-4 mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                class="hover-target group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-obsidian text-stone-canvas text-sm font-medium hover:bg-moss transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <span>Selected Work</span>
+                <svg
+                  class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M12 5v14M5 12l7 7 7-7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                class="hover-target inline-flex items-center px-6 py-3.5 rounded-full border border-obsidian/20 text-sm font-medium text-obsidian hover:border-obsidian hover:bg-stone-surface/70 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                Start a project
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-start lg:justify-end pebble-stage">
+            <div
+              id="heroPebbleCard"
+              class="pebble-card hover-target w-full max-w-[400px] sm:max-w-[440px] p-5 sm:p-6 rounded-3xl bg-[#EAE8E2] border border-[#D4D1C7] select-none"
+              title="Click to rearrange"
+            >
+              <div class="svg-float-wrapper relative rounded-2xl bg-[#F6F5F0] border border-[#DCD9CE] p-3 overflow-hidden">
+                <svg
+                  id="heroMorphSvg"
+                  viewBox="0 0 240 240"
+                  class="w-full h-auto block"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  shape-rendering="geometricPrecision"
+                  aria-label="Interactive geometric grid"
+                >
+                  <g class="pebble-item">
+                    <rect
+                      id="b1"
+                      class="morph-rect"
+                      x="8"
+                      y="8"
+                      width="136"
+                      height="68"
+                      rx="34"
+                      fill="#111110"
+                    />
+                    <g id="b1-accent" class="morph-group">
+                      <circle
+                        cx="0"
+                        cy="0"
+                        r="14"
+                        stroke="#F7F5F2"
+                        stroke-opacity="0.45"
+                        stroke-width="1.4"
+                        stroke-dasharray="4 4"
+                        class="spin-slow"
+                      />
+                    </g>
+                  </g>
+                  <g class="pebble-item">
+                    <rect
+                      id="b2"
+                      class="morph-rect"
+                      x="156"
+                      y="8"
+                      width="76"
+                      height="68"
+                      rx="34"
+                      fill="#C85A32"
+                    />
+                    <g id="b2-accent" class="morph-group">
+                      <g
+                        class="spin-step"
+                        stroke="#FAF8F4"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      >
+                        <line x1="-8" y1="0" x2="8" y2="0" />
+                        <line x1="0" y1="-8" x2="0" y2="8" />
+                      </g>
+                    </g>
+                  </g>
+                  <g class="pebble-item">
+                    <rect
+                      id="b3"
+                      class="morph-rect"
+                      x="8"
+                      y="86"
+                      width="68"
+                      height="68"
+                      rx="22"
+                      fill="#1E3A34"
+                    />
+                  </g>
+                  <g class="pebble-item">
+                    <rect
+                      id="b4"
+                      class="morph-rect"
+                      x="86"
+                      y="86"
+                      width="146"
+                      height="68"
+                      rx="34"
+                      fill="#E6E0D6"
+                    />
+                  </g>
+                  <g class="pebble-item">
+                    <rect
+                      id="b5"
+                      class="morph-rect"
+                      x="8"
+                      y="164"
+                      width="104"
+                      height="68"
+                      rx="24"
+                      fill="#c5c3c1"
+                    />
+                  </g>
+                  <g class="pebble-item">
+                    <rect
+                      id="b6"
+                      class="morph-rect"
+                      x="122"
+                      y="164"
+                      width="110"
+                      height="68"
+                      rx="34"
+                      fill="#1E3A34"
+                    />
+                    <g id="b6-accent" class="morph-group">
+                      <circle cx="0" cy="0" r="6" fill="#C85A32" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-[11px] font-grotesk uppercase tracking-[0.14em] text-ink-subtle px-1">
+                <span>Auckland, NZ</span>
+                <span>Est. 2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK -->
+      <section id="work" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <div>
+            <p class="text-xs font-grotesk uppercase tracking-[0.2em] text-ink-subtle mb-2">
+              Portfolio — 2024–2026
+            </p>
+            <h2 class="font-display text-3xl sm:text-5xl font-light tracking-tight text-obsidian">
+              Selected Work
+            </h2>
+          </div>
+          <p class="text-sm text-ink-muted max-w-xs">
+            Click any project to inspect the design direction, architecture, and
+            build notes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+          <!-- 1. M&H Window Concepts -->
+          <article
+            @click="openProject('mh-window')"
+            class="project-card reveal-on-scroll cursor-pointer md:col-span-7 group flex flex-col rounded-3xl border border-stone-border bg-white/70 p-3 sm:p-4 hover:border-obsidian/30"
+          >
+            <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-[#EBE5DC] flex items-center justify-center p-6">
+              <div class="mockup-inner w-full max-w-md h-full rounded-xl bg-[#FAF8F5] shadow-xl shadow-obsidian/5 border border-[#E0D9CE] flex flex-col overflow-hidden">
+                <div class="h-7 px-4 border-b border-[#E8E2D9] flex items-center justify-between text-[9px] font-grotesk tracking-widest text-ink-subtle uppercase">
+                  <span>M&amp;H Concepts</span>
+                  <span>Lookbook / Quote</span>
+                </div>
+                <div class="flex-1 grid grid-cols-12 p-4 gap-3">
+                  <div class="col-span-5 flex flex-col justify-between py-2">
+                    <div>
+                      <div class="text-[8px] uppercase tracking-[0.18em] text-terracotta font-semibold">
+                        Custom Drapery
+                      </div>
+                      <div class="font-display text-lg leading-tight mt-1 text-obsidian">
+                        Light, framed with intent.
+                      </div>
+                    </div>
+                    <div class="w-20 h-6 rounded-full bg-obsidian text-[8px] text-white flex items-center justify-center tracking-wide">
+                      Book Measure
+                    </div>
+                  </div>
+                  <div class="col-span-7 rounded-lg bg-[#E6DED2] p-3 flex items-end justify-center relative overflow-hidden">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                      <rect
+                        x="10"
+                        y="6"
+                        width="100"
+                        height="108"
+                        rx="2"
+                        fill="#FBF9F6"
+                        stroke="#C7BEB0"
+                        stroke-width="2"
+                      />
+                      <rect
+                        x="12"
+                        y="8"
+                        width="96"
+                        height="46"
+                        fill="#D4C7B4"
+                      />
+                      <line
+                        x1="12"
+                        y1="20"
+                        x2="108"
+                        y2="20"
+                        stroke="#BFAEA0"
+                        stroke-width="1"
+                      />
+                      <line
+                        x1="12"
+                        y1="32"
+                        x2="108"
+                        y2="32"
+                        stroke="#BFAEA0"
+                        stroke-width="1"
+                      />
+                      <line
+                        x1="12"
+                        y1="44"
+                        x2="108"
+                        y2="44"
+                        stroke="#BFAEA0"
+                        stroke-width="1"
+                      />
+                      <rect
+                        x="12"
+                        y="54"
+                        width="96"
+                        height="60"
+                        fill="#F3EFE9"
+                      />
+                      <circle cx="96" cy="54" r="3" fill="#1E3A34" />
+                      <line
+                        x1="96"
+                        y1="54"
+                        x2="96"
+                        y2="86"
+                        stroke="#1E3A34"
+                        stroke-width="1.2"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-start justify-between pt-5 pb-2 px-2">
+              <div>
+                <h3 class="font-grotesk text-xl font-medium text-obsidian group-hover:text-moss transition-colors">
+                  M&amp;H Window Concepts
+                </h3>
+                <p class="text-sm text-ink-muted mt-0.5">
+                  Architectural lookbook &amp; instant quote flow
+                </p>
+              </div>
+              <span class="text-[11px] font-grotesk uppercase tracking-wider px-3 py-1 rounded-full bg-stone-surface text-ink-muted">
+                Interiors
+              </span>
+            </div>
+          </article>
+
+          <!-- 2. YuanClub -->
+          <article
+            @click="openProject('yuanclub')"
+            class="project-card reveal-on-scroll cursor-pointer md:col-span-5 group flex flex-col rounded-3xl border border-stone-border bg-white/70 p-3 sm:p-4 hover:border-obsidian/30"
+          >
+            <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-[#1E3A34] flex items-center justify-center p-6">
+              <div class="mockup-inner w-full h-full rounded-xl bg-[#142824] border border-white/10 p-4 flex flex-col justify-between text-stone-canvas shadow-2xl">
+                <div class="flex items-center justify-between text-[9px] font-grotesk uppercase tracking-[0.2em] text-stone-canvas/60">
+                  <span>YuanClub — AKL</span>
+                  <span class="px-2 py-0.5 rounded-full bg-terracotta text-white">
+                    RSVP Open
+                  </span>
+                </div>
+                <div class="my-auto space-y-2.5">
+                  <div class="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between">
+                    <div>
+                      <div class="font-display text-sm">Autumn Supper Club</div>
+                      <div class="text-[10px] text-white/50">
+                        Ponsonby · 14 Seats Left
+                      </div>
+                    </div>
+                    <div class="text-xs font-grotesk text-terracotta">
+                      08 May
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between opacity-75">
+                    <div>
+                      <div class="font-display text-sm">
+                        Vinyl &amp; Matcha Afternoon
+                      </div>
+                      <div class="text-[10px] text-white/50">
+                        K'Road Studio · Members
+                      </div>
+                    </div>
+                    <div class="text-xs font-grotesk text-white/60">22 May</div>
+                  </div>
+                </div>
+                <div class="text-[10px] font-grotesk tracking-widest uppercase text-white/40 flex justify-between">
+                  <span>Editorial Events</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-start justify-between pt-5 pb-2 px-2">
+              <div>
+                <h3 class="font-grotesk text-xl font-medium text-obsidian group-hover:text-moss transition-colors">
+                  YuanClub
+                </h3>
+                <p class="text-sm text-ink-muted mt-0.5">
+                  Editorial event calendar &amp; member RSVP
+                </p>
+              </div>
+              <span class="text-[11px] font-grotesk uppercase tracking-wider px-3 py-1 rounded-full bg-stone-surface text-ink-muted">
+                Community
+              </span>
+            </div>
+          </article>
+
+          <!-- 3. Kauri Roast -->
+          <article
+            @click="openProject('kauri-roast')"
+            class="project-card reveal-on-scroll cursor-pointer md:col-span-5 group flex flex-col rounded-3xl border border-stone-border bg-white/70 p-3 sm:p-4 hover:border-obsidian/30"
+          >
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-[#D8CBB8] flex items-center justify-center p-6">
+              <div class="mockup-inner w-full h-full rounded-xl bg-[#F5F0E8] border border-[#C7B8A1] p-4 flex flex-col justify-between shadow-xl">
+                <div class="flex justify-between items-center text-[9px] uppercase tracking-[0.2em] font-grotesk text-ink-muted">
+                  <span>Kauri Roast</span>
+                  <span>Cart (2)</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 my-auto">
+                  <div class="rounded-lg bg-[#E9E0D2] p-3 flex flex-col items-center">
+                    <div class="w-10 h-14 rounded-sm bg-[#2B221D] relative mb-2 shadow-md">
+                      <div class="w-6 h-5 bg-[#F5F0E8] mx-auto mt-3 rounded-[1px]"></div>
+                    </div>
+                    <div class="text-[10px] font-medium text-obsidian">
+                      No. 04 House
+                    </div>
+                    <div class="text-[9px] text-ink-muted">$19 / 250g</div>
+                  </div>
+                  <div class="rounded-lg bg-[#E9E0D2] p-3 flex flex-col items-center">
+                    <div class="w-10 h-14 rounded-sm bg-[#C85A32] relative mb-2 shadow-md">
+                      <div class="w-6 h-5 bg-[#F5F0E8] mx-auto mt-3 rounded-[1px]"></div>
+                    </div>
+                    <div class="text-[10px] font-medium text-obsidian">
+                      Ethiopian Wash
+                    </div>
+                    <div class="text-[9px] text-ink-muted">$23 / 250g</div>
+                  </div>
+                </div>
+                <div class="h-6 rounded-full bg-obsidian text-white text-[9px] font-grotesk flex items-center justify-center tracking-wider uppercase">
+                  Build Subscription
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-start justify-between pt-5 pb-2 px-2">
+              <div>
+                <h3 class="font-grotesk text-xl font-medium text-obsidian group-hover:text-moss transition-colors">
+                  Kauri Roast
+                </h3>
+                <p class="text-sm text-ink-muted mt-0.5">
+                  Tactile e-commerce &amp; subscription grid
+                </p>
+              </div>
+              <span class="text-[11px] font-grotesk uppercase tracking-wider px-3 py-1 rounded-full bg-stone-surface text-ink-muted">
+                E-Commerce
+              </span>
+            </div>
+          </article>
+
+          <!-- 4. Northshore Studio -->
+          <article
+            @click="openProject('northshore')"
+            class="project-card reveal-on-scroll cursor-pointer md:col-span-7 group flex flex-col rounded-3xl border border-stone-border bg-white/70 p-3 sm:p-4 hover:border-obsidian/30"
+          >
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-[#181817] flex items-center justify-center p-6">
+              <div class="mockup-inner w-full max-w-lg h-full rounded-xl bg-[#0F0F0E] border border-white/10 p-5 flex flex-col justify-between text-white">
+                <div class="flex justify-between text-[9px] font-grotesk tracking-[0.22em] uppercase text-white/40">
+                  <span>Northshore Studio</span>
+                  <span>Index · 01—14</span>
+                </div>
+                <div class="grid grid-cols-12 gap-4 items-end">
+                  <div class="col-span-6">
+                    <div class="font-display text-2xl sm:text-3xl font-light leading-none">
+                      Concrete
+                      <br />
+                      &amp; Timber
+                    </div>
+                    <div class="mt-2 text-[10px] text-white/50">
+                      Takapuna Coastal Residence
+                    </div>
+                  </div>
+                  <div class="col-span-6 flex gap-2 items-end h-28">
+                    <div class="flex-1 h-20 bg-white/10 rounded-sm border border-white/10"></div>
+                    <div class="flex-1 h-28 bg-white/20 rounded-sm border border-white/15"></div>
+                    <div class="flex-1 h-14 bg-white/5 rounded-sm border border-white/10"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-start justify-between pt-5 pb-2 px-2">
+              <div>
+                <h3 class="font-grotesk text-xl font-medium text-obsidian group-hover:text-moss transition-colors">
+                  Northshore Studio
+                </h3>
+                <p class="text-sm text-ink-muted mt-0.5">
+                  Minimalist monochrome architectural portfolio
+                </p>
+              </div>
+              <span class="text-[11px] font-grotesk uppercase tracking-wider px-3 py-1 rounded-full bg-stone-surface text-ink-muted">
+                Architecture
+              </span>
+            </div>
+          </article>
+
+          <!-- 5. Harbourside Dental -->
+          <article
+            @click="openProject('harbourside')"
+            class="project-card reveal-on-scroll cursor-pointer md:col-span-6 group flex flex-col rounded-3xl border border-stone-border bg-white/70 p-3 sm:p-4 hover:border-obsidian/30"
+          >
+            <div class="relative h-64 rounded-2xl overflow-hidden bg-[#E1ECE9] flex items-center justify-center p-6">
+              <div class="mockup-inner w-full max-w-sm h-full rounded-xl bg-white border border-[#C9DBD6] p-5 flex flex-col justify-between shadow-lg shadow-moss/5">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] font-grotesk font-semibold tracking-wider text-moss uppercase">
+                    Harbourside Dental
+                  </span>
+                  <span class="w-2 h-2 rounded-full bg-moss"></span>
+                </div>
+                <div>
+                  <div class="font-display text-xl text-obsidian leading-tight">
+                    Calm care for modern smiles.
+                  </div>
+                  <div class="mt-3 grid grid-cols-3 gap-2">
+                    <div class="p-2 rounded-md bg-[#F2F7F5] text-center text-[9px] text-moss font-medium">
+                      Tue 10:00
+                    </div>
+                    <div class="p-2 rounded-md bg-moss text-center text-[9px] text-white font-medium">
+                      Tue 14:30
+                    </div>
+                    <div class="p-2 rounded-md bg-[#F2F7F5] text-center text-[9px] text-moss font-medium">
+                      Wed 09:15
+                    </div>
+                  </div>
+                </div>
+                <div class="text-[9px] text-ink-subtle flex justify-between border-t border-stone-border pt-2">
+                  <span>Devonport Clinic</span>
+                  <span>Instant Booking →</span>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-start justify-between pt-5 pb-2 px-2">
+              <div>
+                <h3 class="font-grotesk text-xl font-medium text-obsidian group-hover:text-moss transition-colors">
+                  Harbourside Dental
+                </h3>
+                <p class="text-sm text-ink-muted mt-0.5">
+                  Calm, trust-first patient booking experience
+                </p>
+              </div>
+              <span class="text-[11px] font-grotesk uppercase tracking-wider px-3 py-1 rounded-full bg-stone-surface text-ink-muted">
+                Healthcare
+              </span>
+            </div>
+          </article>
+
+          <!-- 6. Signal Ledger -->
+          <article
+            @click="openProject('signal-ledger')"
+            class="project-card reveal-on-scroll cursor-pointer md:col-span-6 group flex flex-col rounded-3xl border border-stone-border bg-white/70 p-3 sm:p-4 hover:border-obsidian/30"
+          >
+            <div class="relative h-64 rounded-2xl overflow-hidden bg-[#ECEAE4] flex items-center justify-center p-6">
+              <div class="mockup-inner w-full max-w-sm h-full rounded-xl bg-[#111110] p-5 flex flex-col justify-between text-white shadow-xl">
+                <div class="flex justify-between items-center text-[9px] font-grotesk tracking-widest uppercase text-white/50">
+                  <span>Signal Ledger</span>
+                  <span class="text-[#72D6A8]">+18.4% YoY</span>
+                </div>
+                <svg viewBox="0 0 240 60" class="w-full h-14 my-2" fill="none">
+                  <path
+                    d="M0 48 L36 42 L72 46 L108 26 L144 30 L180 14 L216 18 L240 6"
+                    stroke="#72D6A8"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M0 48 L36 42 L72 46 L108 26 L144 30 L180 14 L216 18 L240 6 L240 60 L0 60 Z"
+                    fill="#72D6A8"
+                    fill-opacity="0.1"
+                  />
+                </svg>
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[9px]">
+                  <div>
+                    <span class="text-white/40 block">MRR</span>
+                    <span class="font-grotesk text-xs">$48.2k</span>
+                  </div>
+                  <div>
+                    <span class="text-white/40 block">Latency</span>
+                    <span class="font-grotesk text-xs">12ms</span>
+                  </div>
+                  <div>
+                    <span class="text-white/40 block">Uptime</span>
+                    <span class="font-grotesk text-xs">99.98%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-start justify-between pt-5 pb-2 px-2">
+              <div>
+                <h3 class="font-grotesk text-xl font-medium text-obsidian group-hover:text-moss transition-colors">
+                  Signal Ledger
+                </h3>
+                <p class="text-sm text-ink-muted mt-0.5">
+                  Crisp, data-forward fintech marketing site
+                </p>
+              </div>
+              <span class="text-[11px] font-grotesk uppercase tracking-wider px-3 py-1 rounded-full bg-stone-surface text-ink-muted">
+                FinTech
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FOOTNOTE -->
+      <section class="reveal-on-scroll max-w-7xl mx-auto px-5 sm:px-8 py-12 border-y border-stone-border">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <p class="md:col-span-6 font-display text-2xl sm:text-3xl font-light text-obsidian leading-snug">
+            Small studio. Senior craft.
+            <br />
+            <span class="text-ink-muted">
+              No account managers, no templates.
+            </span>
+          </p>
+          <div class="md:col-span-6 grid grid-cols-3 gap-4 sm:gap-8">
+            <div>
+              <div class="font-grotesk text-2xl sm:text-3xl font-medium text-obsidian">
+                28+
+              </div>
+              <div class="text-xs text-ink-subtle mt-1">Sites Launched</div>
+            </div>
+            <div>
+              <div class="font-grotesk text-2xl sm:text-3xl font-medium text-obsidian">
+                3–5 wks
+              </div>
+              <div class="text-xs text-ink-subtle mt-1">Typical Sprint</div>
+            </div>
+            <div>
+              <div class="font-grotesk text-2xl sm:text-3xl font-medium text-obsidian">
+                99
+              </div>
+              <div class="text-xs text-ink-subtle mt-1">Avg. Lighthouse</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT (ALPINE) -->
+      <section
+        id="contact"
+        class="reveal-on-scroll max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28"
+        x-data="{
+          name: '',
+          email: '',
+          projectType: 'Brand Website',
+          message: '',
+          error: '',
+          submitted: false,
+          submitForm() {
+            const n = this.name.trim(), e = this.email.trim(), m = this.message.trim();
+            if (!n || !e || !m) { this.error = 'Please complete your name, email, and project brief.'; return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { this.error = 'Please enter a valid email address.'; return; }
+            this.error = '';
+            this.submitted = true;
+          },
+          resetForm() {
+            this.name = ''; this.email = ''; this.projectType = 'Brand Website'; this.message = ''; this.error = ''; this.submitted = false;
+          }
+        }"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-grotesk uppercase tracking-[0.2em] text-ink-subtle mb-3">
+              Contact Us
+            </p>
+            <h2 class="font-display text-4xl sm:text-5xl font-light tracking-tight leading-tight text-obsidian">
+              Let’s build something{" "}
+              <span class="italic text-terracotta">lasting.</span>
+            </h2>
+            <p class="mt-5 text-sm sm:text-base text-ink-muted leading-relaxed">
+              Tell us briefly about your project timeline and goals. We reply
+              within one business day from Auckland.
+            </p>
+            <div class="mt-8 pt-6 border-t border-stone-border space-y-2 text-sm">
+              <div class="text-ink-subtle font-grotesk uppercase tracking-wider text-[11px]">
+                Direct Email
+              </div>
+              <a
+                href="mailto:hello@pebblegrid.co.nz"
+                class="hover-target text-obsidian font-medium hover:text-moss transition-colors"
+              >
+                hello@pebblegrid.co.nz
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form
+              x-show="!submitted"
+              @submit.prevent="submitForm()"
+              class="space-y-8"
+              novalidate
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <label
+                    for="name"
+                    class="block text-xs font-grotesk uppercase tracking-[0.14em] text-ink-muted mb-2"
+                  >
+                    Name *
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    x-model="name"
+                    placeholder="Alex Rivera"
+                    class="editorial-input w-full py-3 text-base text-obsidian placeholder:text-ink-subtle/50"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="email"
+                    class="block text-xs font-grotesk uppercase tracking-[0.14em] text-ink-muted mb-2"
+                  >
+                    Email *
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    x-model="email"
+                    placeholder="alex@brand.co.nz"
+                    class="editorial-input w-full py-3 text-base text-obsidian placeholder:text-ink-subtle/50"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-grotesk uppercase tracking-[0.14em] text-ink-muted mb-3">
+                  Project Type
+                </span>
+                <div class="flex flex-wrap gap-2.5">
+                  {projectTypes.map((type) => (
+                    <button
+                      type="button"
+                      @click={`projectType = '${type}'`}
+                      :class={`projectType === '${type}' ? 'border-obsidian bg-obsidian text-stone-canvas' : 'border-stone-border bg-white/60 text-ink-muted hover:border-obsidian/40'`}
+                      class="hover-target px-4 py-2 rounded-full text-xs font-medium border transition-all"
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="message"
+                  class="block text-xs font-grotesk uppercase tracking-[0.14em] text-ink-muted mb-2"
+                >
+                  Project Brief *
+                </label>
+                <textarea
+                  id="message"
+                  rows="3"
+                  x-model="message"
+                  placeholder="Share a quick overview, timeline, or link to your current site..."
+                  class="editorial-input w-full py-3 text-base text-obsidian placeholder:text-ink-subtle/50 resize-none"
+                ></textarea>
+              </div>
+
+              <div
+                x-show="error"
+                x-text="error"
+                class="text-xs font-medium text-terracotta"
+              ></div>
+
+              <div class="flex items-center gap-4 pt-2">
+                <button
+                  type="submit"
+                  class="hover-target inline-flex items-center gap-3 px-8 py-4 rounded-full bg-obsidian text-stone-canvas text-sm font-medium hover:bg-moss transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <span>Send Inquiry</span>
+                  <svg
+                    class="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M5 12h14M13 5l7 7-7 7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <div
+              x-cloak
+              x-show="submitted"
+              class="p-8 rounded-3xl bg-stone-surface border border-stone-border"
+            >
+              <div class="w-10 h-10 rounded-full bg-moss text-stone-canvas flex items-center justify-center mb-4">
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path
+                    d="M5 13l4 4L19 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl text-obsidian">
+                Inquiry received.
+              </h3>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+                Thanks for reaching out to PebbleGrid. We’ll review your brief
+                and reply within one business day.
+              </p>
+              <button
+                type="button"
+                @click="resetForm()"
+                class="hover-target mt-6 text-xs font-grotesk uppercase tracking-wider text-obsidian underline underline-offset-4 hover:text-moss"
+              >
+                Send another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-border bg-stone-surface/40">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <svg
+            class="w-7 h-7"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="2" y="2" width="22" height="10" rx="5" fill="#111110" />
+            <circle cx="33" cy="7" r="5" fill="#C85A32" />
+            <rect x="2" y="15" width="10" height="10" rx="4.5" fill="#111110" />
+            <rect x="15" y="15" width="23" height="10" rx="5" fill="#1E3A34" />
+            <rect x="2" y="28" width="17" height="10" rx="5" fill="#111110" />
+            <rect
+              x="22"
+              y="28"
+              width="16"
+              height="10"
+              rx="4"
+              fill="#111110"
+              fill-opacity="0.22"
+            />
+          </svg>
+          <span class="font-grotesk font-semibold text-sm text-obsidian">
+            PebbleGrid
+          </span>
+          <span class="text-xs text-ink-subtle ml-2">© 2027 PebbleGrid</span>
+        </div>
+        <div class="flex items-center gap-6 text-xs font-grotesk text-ink-muted">
+          <span>Auckland, New Zealand</span>
+          <a
+            href="#top"
+            class="hover-target hover:text-obsidian transition-colors flex items-center gap-1"
+          >
+            Back to top ↑
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- DRAWER (ALPINE) -->
+    <div
+      x-cloak
+      x-show="drawerOpen"
+      class="fixed inset-0 z-50"
+      :aria-hidden="!drawerOpen"
+    >
+      <!-- 遮罩层淡入淡出 -->
+      <div
+        x-show="drawerOpen"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-250"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @click="closeDrawer()"
+        class="absolute inset-0 bg-obsidian/40 backdrop-blur-xs"
+      ></div>
+
+      <!-- 侧滑面板：使用原来的 cubic-bezier 曲线 -->
+      <div
+        x-show="drawerOpen"
+        x-transition:enter="transition ease-[cubic-bezier(0.22,1,0.36,1)] duration-[450ms]"
+        x-transition:enter-start="translate-x-full"
+        x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition ease-[cubic-bezier(0.22,1,0.36,1)] duration-300"
+        x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full"
+        class="absolute right-0 top-0 h-full w-full max-w-xl bg-stone-canvas border-l border-stone-border shadow-2xl flex flex-col"
+      >
+        <div class="px-6 sm:px-8 h-20 border-b border-stone-border flex items-center justify-between shrink-0">
+          <span
+            x-text="activeProject?.category"
+            class="text-[11px] font-grotesk uppercase tracking-[0.2em] text-ink-subtle"
+          ></span>
+          <button
+            type="button"
+            @click="closeDrawer()"
+            class="hover-target w-9 h-9 rounded-full border border-stone-border flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-stone-canvas transition-colors"
+            aria-label="Close project details"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
+          <div>
+            <h3
+              x-text="activeProject?.title"
+              class="font-display text-3xl sm:text-4xl font-light text-obsidian"
+            ></h3>
+            <p
+              x-text="activeProject?.subtitle"
+              class="mt-2 text-sm text-ink-muted"
+            ></p>
+          </div>
+          <div
+            :style="`background-color: ${activeProject?.bg || '#111110'}`"
+            class="rounded-2xl p-6 text-white flex flex-col justify-between min-h-[160px]"
+          >
+            <div class="text-[10px] font-grotesk uppercase tracking-[0.2em] opacity-70">
+              Live Concept Snapshot
+            </div>
+            <div
+              x-text="activeProject?.highlight"
+              class="font-display text-2xl font-light leading-snug mt-4"
+            ></div>
+          </div>
+          <div>
+            <h4 class="text-xs font-grotesk uppercase tracking-[0.18em] text-ink-subtle mb-2">
+              Project Brief
+            </h4>
+            <p
+              x-text="activeProject?.brief"
+              class="text-sm sm:text-base text-ink-muted leading-relaxed"
+            ></p>
+          </div>
+          <div>
+            <h4 class="text-xs font-grotesk uppercase tracking-[0.18em] text-ink-subtle mb-3">
+              Design &amp; Engineering Highlights
+            </h4>
+            <ul class="space-y-2.5 text-sm text-obsidian">
+              <template
+                x-for="item in activeProject?.deliverables || []"
+                :key="item"
+              >
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-terracotta shrink-0"></span>
+                  <span x-text="item"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-8 py-5 border-t border-stone-border bg-stone-surface/50 flex items-center justify-between gap-4 shrink-0">
+          <span class="text-xs text-ink-muted">Like this direction?</span>
+          <button
+            type="button"
+            @click="inquireFromDrawer()"
+            class="hover-target px-5 py-2.5 rounded-full bg-obsidian text-stone-canvas text-xs font-medium hover:bg-moss transition-colors"
+          >
+            Inquire about a similar build →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
